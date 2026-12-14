@@ -1,10 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { IntroductionPhase as ReadyButton, currentRound } from '@ibex-tudelft/ibex-std/client'
-import { myRounds, own, playerCount, primitive, totalRounds } from '../../own'
+/**
+ * Period 1: the instructions and the ready button. Later periods: no
+ * screen to click through; this player is ready at once, and the period's
+ * trading starts as soon as everyone is (the instructions stay available
+ * under the (i) button).
+ */
+import { watch } from 'vue'
+import { IntroductionPhase as ReadyButton, currentRound, gamePaused, phaseSnapshot, playerNumber, send } from '@ibex-tudelft/ibex-std/client'
+import Instructions from '../../Instructions.vue'
+import { myRounds, own, totalRounds } from '../../own'
 import { text } from '../../text'
 
-const lines = computed(() => (own.value ? text.instructions({ rounds: totalRounds.value, primitive: primitive.value, role: own.value.role, players: playerCount.value, own: own.value }) : []))
+const alreadyReady = () => {
+  const entry = phaseSnapshot.value.find((e) => e.key.type === 'standard:ready')
+  return ((entry?.value.state as { readyPlayers?: number[] } | undefined)?.readyPlayers ?? []).includes(playerNumber.value ?? -1)
+}
+// Sent again once an administrator's pause ends: a ready sent while paused is refused.
+watch([currentRound, gamePaused], ([round, paused]) => {
+  if (round > 1 && !paused && !alreadyReady()) send('standard:ready', 'ready')
+}, { immediate: true })
 </script>
 
 <template>
@@ -15,12 +29,15 @@ const lines = computed(() => (own.value ? text.instructions({ rounds: totalRound
       <p v-if="text.headline">{{ text.headline(own, myRounds) }}</p>
       <p v-else>Balance: <strong>{{ own.balance }}</strong> {{ text.unit }}</p>
     </div>
-    <section v-if="currentRound <= 1" class="lines">
-      <h2>Instructions</h2>
-      <p v-for="(line, i) in lines" :key="i">{{ line }}</p>
-    </section>
-    <p v-else class="muted">The rules are the same as in round 1.</p>
-    <ReadyButton class="ready" />
+    <template v-if="currentRound <= 1">
+      <section class="lines">
+        <h2>Instructions</h2>
+        <Instructions />
+        <p class="muted">You can read these instructions again at any time with the (i) button at the top of the screen.</p>
+      </section>
+      <ReadyButton class="ready" />
+    </template>
+    <p v-else class="muted">Period {{ currentRound }} is starting.</p>
   </div>
 </template>
 

@@ -20,7 +20,7 @@ export const text: GameText = {
     const d = s['dividends'] as number[]
     return [
       `You trade shares with ${players - 1} other traders for ${rounds} periods. You start with ${n(start['startCash'])} francs in cash and ${shares(n(start['startShares']))}; what you hold carries over from period to period.`,
-      'In every period you may submit one order: a bid to buy shares (the most you would pay per share, and how many shares) or an ask to sell shares (the least you would accept per share, and how many shares). A bid needs cash for all its shares; an ask needs that many shares. You may also submit no order.',
+      'In every period you may submit one order: a bid to buy shares (the most you would pay per share, and how many shares) or an ask to sell shares (the least you would accept per share, and how many shares). To bid, you need enough cash to pay your price for every share in the bid: a bid for 2 shares at 300 needs 600 francs. To ask, you need to own the shares you offer. If you do not want to trade in a period, leave all fields empty and send the order.',
       'The market then clears all orders at once, at one price: the highest bids are matched with the lowest asks, share by share, while the bid is at least the ask; the price is the middle of the last matched bid and ask. Every matched buyer pays that price per share and every matched seller receives it. After clearing, everyone sees all bids and asks, without names.',
       d.length === 1
         ? `After trading, every share pays a dividend of ${d[0]} francs.`
