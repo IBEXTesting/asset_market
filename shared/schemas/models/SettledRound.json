@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SettledRound",
+  "description": "A round settled: what every player is shown (public), and each player's own entry (players; each player sees only their own, unless the game's rule shows more).",
+  "type": "object",
+  "properties": {
+    "public": { "type": "object", "description": "The round's outcome as everyone sees it." },
+    "players": { "type": "object", "additionalProperties": { "$ref": "game:models/PlayerRound.json" }, "description": "Keyed by player number." }
+  },
+  "required": ["public", "players"],
+  "additionalProperties": false
+}

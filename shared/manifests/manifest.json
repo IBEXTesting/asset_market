@@ -1,0 +1,56 @@
+{
+  "$schema": "standard:games/common/definition/GameDefinition.json",
+  "description": "An asset market (Smith, Suchanek and Williams 1988), as a call market: traders hold cash and shares that pay a dividend each period, and submit one bid or ask per period, with a price and a number of shares.",
+  "examples": [
+    {
+      "id": "automata",
+      "label": "Automata only",
+      "description": "One fundamental, one momentum, one noise and one speculative trader, 6 periods (shorter than the standard 15, to keep the tests quick): press Run. The game the tests use.",
+      "file": "automata.json"
+    },
+    {
+      "id": "play",
+      "label": "Play",
+      "description": "You trade with five bots for 15 periods (the description's standard horizon): two noise traders, one momentum trader, one fundamental trader and one speculator.",
+      "file": "play.json"
+    }
+  ],
+  "roles": [
+    "trader"
+  ],
+  "phases": [
+    {
+      "name": "introduction",
+      "components": [
+        {
+          "type": "standard:ready"
+        }
+      ]
+    },
+    {
+      "name": "trading",
+      "components": [
+        {
+          "type": "game:components/decision"
+        },
+        {
+          "type": "standard:phase_timeout"
+        }
+      ]
+    },
+    {
+      "name": "results",
+      "components": [
+        {
+          "type": "game:components/results"
+        },
+        {
+          "type": "standard:ready"
+        },
+        {
+          "type": "standard:phase_timeout"
+        }
+      ]
+    }
+  ]
+}

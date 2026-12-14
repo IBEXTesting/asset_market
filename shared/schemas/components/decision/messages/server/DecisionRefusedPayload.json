@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DecisionRefusedPayload",
+  "description": "Sent to the player whose decision was refused; nothing changed.",
+  "x-meta": { "extends": "standard:components/common/messages/server/MessagePayload" },
+  "allOf": [
+    { "$ref": "standard:components/common/messages/server/MessagePayload.json" },
+    { "type": "object", "properties": { "reason": { "type": "string", "minLength": 1, "description": "One of: not yours to decide, already decided, not a whole number, out of range, not an option, wrong number of entries, over the total; or the game's own reason (a wrong answer to a comprehension question, say)." } }, "required": ["reason"], "additionalProperties": false }
+  ]
+}

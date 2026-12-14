@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      "@standard/*": ["../shared/generated/standard/*"],
+      "@game/*": ["../shared/generated/game/*"]
+    }
+  },
+  "include": ["src/**/*"]
+}

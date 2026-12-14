@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GameSpecificComputed",
+  "description": "Runtime computed data. Cleared at the start of each round. Every map is keyed by player number.",
+  "x-meta": { "extends": "standard:games/common/runtime/GameGenericComputed" },
+  "allOf": [
+    { "$ref": "standard:games/common/runtime/GameGenericComputed.json" },
+    {
+      "type": "object",
+      "properties": {
+        "totalRounds": { "type": "integer", "minimum": 1, "description": "Rounds in the game, added to every snapshot by GameSpecificInstance." },
+        "own": { "type": "object", "additionalProperties": { "$ref": "game:models/OwnPosition.json" }, "description": "Written by RoundBeginningHook. Each player's snapshot carries only their own entry." },
+        "decisions": {
+          "type": "object",
+          "additionalProperties": { "type": "object", "additionalProperties": { "anyOf": [{ "$ref": "game:models/DecisionValue.json" }, { "type": "null" }] } },
+          "description": "By phase, then by player number: each decider's decision, or null when they did not decide in time. Written after each decision phase. Each player's snapshot carries only their own entries."
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

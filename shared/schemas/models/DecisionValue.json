@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DecisionValue",
+  "description": "A decision: a number, an option's name, a list of numbers, or a list of options' names.",
+  "anyOf": [
+    { "type": "number" },
+    { "type": "string" },
+    { "type": "array", "items": { "type": "number" } },
+    { "type": "array", "items": { "type": "string" } }
+  ]
+}

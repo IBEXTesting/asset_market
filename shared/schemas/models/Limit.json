@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Limit",
+  "description": "What a player may decide in a phase: a whole number from min to max (integer), one of the options (option), count whole numbers from min to max each, adding up to at most total (integers), or count choices, each one of the options (choices).",
+  "type": "object",
+  "properties": {
+    "kind": { "type": "string", "enum": ["integer", "option", "integers", "choices"] },
+    "min": { "type": "number" },
+    "max": { "type": "number" },
+    "options": { "type": "array", "items": { "type": "string" } },
+    "count": { "type": "integer", "minimum": 1 },
+    "total": { "type": "number" }
+  },
+  "required": ["kind"],
+  "additionalProperties": false
+}

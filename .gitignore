@@ -1,0 +1,24 @@
+# Dependencies (the ibex packages come from the workspace's node_modules)
+node_modules/
+
+# Generated TypeScript interfaces (produced by `ibex generate`)
+shared/generated/
+
+# Claude Code: this machine's own permissions
+.claude/settings.local.json
+
+# The workspace's guide, linked into the game by ibex (its AGENTS.md): the workspace's, not the game's
+/WORKSPACE.md
+
+# `ibex run` — what a run wrote (record, outcome, each player's view); a run
+# worth keeping as a test goes into backend/tests/game/fixtures/ instead
+runs/
+
+# Logs, editor, OS (the game's VS Code setup is committed: .vscode/extensions.json, .vscode/settings.json)
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DecisionState",
+  "description": "The decisions of one phase. Who decides, each one's limit and what each sees are set when the phase begins. A player's snapshot carries only their own limit, context and decision.",
+  "x-meta": { "extends": "standard:components/common/ComponentState" },
+  "allOf": [
+    { "$ref": "standard:components/common/ComponentState.json" },
+    {
+      "type": "object",
+      "properties": {
+        "deciders": { "type": "array", "items": { "type": "integer" }, "description": "The players who decide in this phase." },
+        "decided": { "type": "array", "items": { "type": "integer" }, "description": "The deciders who have decided so far, in order." },
+        "limits": { "type": "object", "additionalProperties": { "$ref": "game:models/Limit.json" }, "description": "Keyed by player number. Private." },
+        "context": { "type": "object", "additionalProperties": { "type": "object" }, "description": "What each decider is shown to decide on, keyed by player number. Private." },
+        "decisions": { "type": "object", "additionalProperties": { "$ref": "game:models/Decision.json" }, "description": "Keyed by player number. Private." }
+      },
+      "required": ["deciders", "decided", "limits", "context", "decisions"],
+      "additionalProperties": false
+    }
+  ]
+}

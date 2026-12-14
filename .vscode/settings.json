@@ -1,0 +1,10 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "search.exclude": {
+    "shared/generated": true,
+    "runs": true
+  },
+  "files.readonlyInclude": {
+    "shared/generated/**": true
+  }
+}

@@ -1,0 +1,8 @@
+# The game's identity, and the setup its developer recommends. A game knows only
+# its name: its organization is where it sits (games/<organization>/asset_market in a
+# workspace, local anywhere else), and its full name, <organization>.asset_market, is
+# computed from it.
+id: asset_market                  # the game's name: its folder's name, lowercase words separated by underscores
+name: "Asset market"              # the name people see; may clash between games
+setup:
+  ibex: { certified: ["0.16.0"] }   # the ibex versions the game is certified on (its tests passed on them): add one after certifying on it

@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GameSpecificResultsState",
+  "description": "The permanent record of one round. The next round starts from its balances.",
+  "x-meta": { "extends": "standard:games/common/runtime/GameGenericResultsState" },
+  "allOf": [
+    { "$ref": "standard:games/common/runtime/GameGenericResultsState.json" },
+    { "type": "object", "properties": { "settled": { "$ref": "game:models/SettledRound.json" } }, "required": ["settled"] }
+  ]
+}

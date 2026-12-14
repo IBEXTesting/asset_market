@@ -1,0 +1,2173 @@
+{
+  "gameId": "1",
+  "format": 1,
+  "game": "local.asset_market",
+  "identity": {
+    "configurationHash": "04171063397c46c7b9495c67b69d145c51e9df41e0d4c0ced048c74fe9cd18b3",
+    "gameDefinitionHash": "f59aa401a00d9719200d25b814980214bba7fbf3896b8c96c2301e028b46075d",
+    "actorMapHash": "c359e7641fa800972b29b7921c6d2bb1387f7873e7b55587b83499c1d5ee0d3a",
+    "resolvedInputsHash": "e8a2803009f0bd8c4ac4fad87c95d2001f1c5188bfd407076a1f2c6bf4140ea5"
+  },
+  "config": {
+    "rounds": 6,
+    "players": {
+      "definitions": [
+        {
+          "role": "trader",
+          "playerNumber": 1,
+          "automaton": {
+            "strategy": "trader_fundamental"
+          }
+        },
+        {
+          "role": "trader",
+          "playerNumber": 2,
+          "automaton": {
+            "strategy": "trader_momentum"
+          }
+        },
+        {
+          "role": "trader",
+          "playerNumber": 3,
+          "automaton": {
+            "strategy": "trader_noise"
+          }
+        },
+        {
+          "role": "trader",
+          "playerNumber": 4,
+          "automaton": {
+            "strategy": "trader_speculator"
+          }
+        }
+      ]
+    },
+    "properties": {
+      "primitive": {
+        "initialCash": 600,
+        "initialShares": 3,
+        "dividends": [
+          0,
+          8,
+          28,
+          60
+        ],
+        "maxPrice": 1000,
+        "dividendDraws": [
+          60,
+          8,
+          28,
+          8,
+          8,
+          0
+        ],
+        "seed": 20
+      }
+    },
+    "phaseConfigurations": {
+      "trading": {
+        "standard:phase_timeout": {
+          "seconds": 10
+        }
+      },
+      "results": {
+        "standard:phase_timeout": {
+          "seconds": 5
+        }
+      }
+    }
+  },
+  "resolved": {
+    "rounds": 6,
+    "players": {
+      "definitions": [
+        {
+          "role": "trader",
+          "playerNumber": 1,
+          "automaton": {
+            "strategy": "trader_fundamental"
+          }
+        },
+        {
+          "role": "trader",
+          "playerNumber": 2,
+          "automaton": {
+            "strategy": "trader_momentum"
+          }
+        },
+        {
+          "role": "trader",
+          "playerNumber": 3,
+          "automaton": {
+            "strategy": "trader_noise"
+          }
+        },
+        {
+          "role": "trader",
+          "playerNumber": 4,
+          "automaton": {
+            "strategy": "trader_speculator"
+          }
+        }
+      ]
+    },
+    "properties": {
+      "primitive": {
+        "initialCash": 600,
+        "initialShares": 3,
+        "dividends": [
+          0,
+          8,
+          28,
+          60
+        ],
+        "maxPrice": 1000,
+        "dividendDraws": [
+          60,
+          8,
+          28,
+          8,
+          8,
+          0
+        ],
+        "seed": 20
+      }
+    },
+    "phaseConfigurations": {
+      "trading": {
+        "standard:phase_timeout": {
+          "seconds": 10
+        }
+      },
+      "results": {
+        "standard:phase_timeout": {
+          "seconds": 5
+        }
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "phases": [
+        {
+          "phase": "introduction",
+          "components": [
+            {
+              "type": "standard:ready",
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 14,
+              "gametime": 12,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 21,
+              "gametime": 18,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 28,
+              "gametime": 18,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 35,
+              "gametime": 18,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 18,
+            "after": 4
+          }
+        },
+        {
+          "phase": "trading",
+          "components": [
+            {
+              "type": "game:components/decision",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 10
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    130,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 45,
+              "gametime": 22,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    86,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 51,
+              "gametime": 28,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    95,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 57,
+              "gametime": 29,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    101,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 63,
+              "gametime": 29,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 29,
+            "after": 4
+          }
+        },
+        {
+          "phase": "results",
+          "components": [
+            {
+              "type": "game:components/results",
+              "config": {}
+            },
+            {
+              "type": "standard:ready",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 5
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 82,
+              "gametime": 36,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 86,
+              "gametime": 36,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 90,
+              "gametime": 36,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 94,
+              "gametime": 37,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 37,
+            "after": 4
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "phases": [
+        {
+          "phase": "introduction",
+          "components": [
+            {
+              "type": "standard:ready",
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 109,
+              "gametime": 39,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 113,
+              "gametime": 39,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 117,
+              "gametime": 39,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 121,
+              "gametime": 39,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 39,
+            "after": 4
+          }
+        },
+        {
+          "phase": "trading",
+          "components": [
+            {
+              "type": "game:components/decision",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 10
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    108,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 138,
+              "gametime": 42,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    119,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 144,
+              "gametime": 43,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    91,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 150,
+              "gametime": 44,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    124,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 156,
+              "gametime": 44,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 44,
+            "after": 4
+          }
+        },
+        {
+          "phase": "results",
+          "components": [
+            {
+              "type": "game:components/results",
+              "config": {}
+            },
+            {
+              "type": "standard:ready",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 5
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 175,
+              "gametime": 53,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 179,
+              "gametime": 54,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 183,
+              "gametime": 54,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 187,
+              "gametime": 54,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 54,
+            "after": 4
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "phases": [
+        {
+          "phase": "introduction",
+          "components": [
+            {
+              "type": "standard:ready",
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 202,
+              "gametime": 57,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 206,
+              "gametime": 57,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 210,
+              "gametime": 57,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 214,
+              "gametime": 57,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 57,
+            "after": 4
+          }
+        },
+        {
+          "phase": "trading",
+          "components": [
+            {
+              "type": "game:components/decision",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 10
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    96,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 231,
+              "gametime": 59,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    98,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 237,
+              "gametime": 60,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    96,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 243,
+              "gametime": 60,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    119,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 249,
+              "gametime": 60,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 60,
+            "after": 4
+          }
+        },
+        {
+          "phase": "results",
+          "components": [
+            {
+              "type": "game:components/results",
+              "config": {}
+            },
+            {
+              "type": "standard:ready",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 5
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 268,
+              "gametime": 65,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 272,
+              "gametime": 65,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 276,
+              "gametime": 65,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 280,
+              "gametime": 65,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 65,
+            "after": 4
+          }
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "phases": [
+        {
+          "phase": "introduction",
+          "components": [
+            {
+              "type": "standard:ready",
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 295,
+              "gametime": 69,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 299,
+              "gametime": 69,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 303,
+              "gametime": 69,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 307,
+              "gametime": 69,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 69,
+            "after": 4
+          }
+        },
+        {
+          "phase": "trading",
+          "components": [
+            {
+              "type": "game:components/decision",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 10
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    72,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 324,
+              "gametime": 72,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    113,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 330,
+              "gametime": 72,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    82,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 336,
+              "gametime": 73,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    65,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 342,
+              "gametime": 73,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 73,
+            "after": 4
+          }
+        },
+        {
+          "phase": "results",
+          "components": [
+            {
+              "type": "game:components/results",
+              "config": {}
+            },
+            {
+              "type": "standard:ready",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 5
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 361,
+              "gametime": 77,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 365,
+              "gametime": 77,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 369,
+              "gametime": 77,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 373,
+              "gametime": 77,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 77,
+            "after": 4
+          }
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "phases": [
+        {
+          "phase": "introduction",
+          "components": [
+            {
+              "type": "standard:ready",
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 388,
+              "gametime": 79,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 392,
+              "gametime": 80,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 396,
+              "gametime": 80,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 400,
+              "gametime": 80,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 80,
+            "after": 4
+          }
+        },
+        {
+          "phase": "trading",
+          "components": [
+            {
+              "type": "game:components/decision",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 10
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    48,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 417,
+              "gametime": 82,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    44,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 423,
+              "gametime": 82,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    72,
+                    1,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "raw_seq": 429,
+              "gametime": 82,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    43,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 435,
+              "gametime": 83,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 83,
+            "after": 4
+          }
+        },
+        {
+          "phase": "results",
+          "components": [
+            {
+              "type": "game:components/results",
+              "config": {}
+            },
+            {
+              "type": "standard:ready",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 5
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 454,
+              "gametime": 86,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 458,
+              "gametime": 87,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 462,
+              "gametime": 87,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 466,
+              "gametime": 87,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 87,
+            "after": 4
+          }
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "phases": [
+        {
+          "phase": "introduction",
+          "components": [
+            {
+              "type": "standard:ready",
+              "config": {}
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 481,
+              "gametime": 90,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 485,
+              "gametime": 90,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 489,
+              "gametime": 90,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 493,
+              "gametime": 90,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 90,
+            "after": 4
+          }
+        },
+        {
+          "phase": "trading",
+          "components": [
+            {
+              "type": "game:components/decision",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 10
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    24,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 510,
+              "gametime": 93,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    37,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 516,
+              "gametime": 93,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    69,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 522,
+              "gametime": 93,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "game:components/decision@decide",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "decide",
+                  "component": {
+                    "type": "game:components/decision"
+                  }
+                },
+                "payload": {
+                  "value": [
+                    0,
+                    0,
+                    22,
+                    1
+                  ]
+                }
+              },
+              "raw_seq": 528,
+              "gametime": 94,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 2
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 94,
+            "after": 4
+          }
+        },
+        {
+          "phase": "results",
+          "components": [
+            {
+              "type": "game:components/results",
+              "config": {}
+            },
+            {
+              "type": "standard:ready",
+              "config": {}
+            },
+            {
+              "type": "standard:phase_timeout",
+              "config": {
+                "seconds": 5
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 1,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 547,
+              "gametime": 97,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 2,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 551,
+              "gametime": 97,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 3,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 555,
+              "gametime": 97,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            },
+            {
+              "type": "message",
+              "eventKey": "standard:ready@ready",
+              "playerNumber": 4,
+              "raw": {
+                "meta": {
+                  "type": "ready",
+                  "component": {
+                    "type": "standard:ready"
+                  }
+                },
+                "payload": {}
+              },
+              "raw_seq": 559,
+              "gametime": 97,
+              "outcome": {
+                "disposition": "handled",
+                "sent": 1
+              }
+            }
+          ],
+          "ended": {
+            "by": "rules",
+            "gametime": 97,
+            "after": 4
+          }
+        }
+      ]
+    }
+  ]
+}

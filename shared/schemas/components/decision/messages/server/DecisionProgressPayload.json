@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DecisionProgressPayload",
+  "description": "Sent to all: who has decided so far (not what).",
+  "x-meta": { "extends": "standard:components/common/messages/server/MessagePayload" },
+  "allOf": [
+    { "$ref": "standard:components/common/messages/server/MessagePayload.json" },
+    { "type": "object", "properties": { "decided": { "type": "array", "items": { "type": "integer" } } }, "required": ["decided"], "additionalProperties": false }
+  ]
+}

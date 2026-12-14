@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DecideMessage",
+  "x-meta": { "extends": "standard:components/common/messages/client/ClientMessage" },
+  "allOf": [
+    { "$ref": "standard:components/common/messages/client/ClientMessage.json" },
+    {
+      "type": "object",
+      "properties": {
+        "meta": { "$ref": "game:components/decision/messages/client/DecideMeta.json" },
+        "payload": { "$ref": "game:components/decision/messages/client/DecidePayload.json" }
+      },
+      "required": ["meta", "payload"],
+      "additionalProperties": false
+    }
+  ]
+}

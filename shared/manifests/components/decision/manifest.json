@@ -1,0 +1,7 @@
+{
+  "$schema": "standard:components/common/Component.json",
+  "name": "decision",
+  "dependencies": [],
+  "clientMessages": ["decide"],
+  "serverMessages": ["decision-confirmed", "decision-refused", "decision-progress"]
+}

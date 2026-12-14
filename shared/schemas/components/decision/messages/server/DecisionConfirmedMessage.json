@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DecisionConfirmedMessage",
+  "x-meta": { "extends": "standard:components/common/messages/server/ServerMessage" },
+  "allOf": [
+    { "$ref": "standard:components/common/messages/server/ServerMessage.json" },
+    {
+      "type": "object",
+      "properties": {
+        "meta": { "$ref": "game:components/decision/messages/server/DecisionConfirmedMeta.json" },
+        "payload": { "$ref": "game:components/decision/messages/server/DecisionConfirmedPayload.json" }
+      },
+      "required": ["meta", "payload"],
+      "additionalProperties": false
+    }
+  ]
+}

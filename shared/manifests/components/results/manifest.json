@@ -1,0 +1,7 @@
+{
+  "$schema": "standard:components/common/Component.json",
+  "name": "results",
+  "dependencies": [],
+  "clientMessages": [],
+  "serverMessages": []
+}
