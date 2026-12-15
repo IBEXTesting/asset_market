@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GameSpecificState",
+  "description": "Runtime state of a session.",
+  "x-meta": { "extends": "standard:games/common/runtime/GameGenericState" },
+  "allOf": [
+    { "$ref": "standard:games/common/runtime/GameGenericState.json" },
+    {
+      "type": "object",
+      "properties": {
+        "properties": {
+          "type": "object",
+          "properties": {
+            "computed": { "$ref": "game:runtime/GameSpecificComputed.json" },
+            "primitive": { "$ref": "game:configuration/GameSpecificPrimitiveProperties.json" }
+          },
+          "required": ["computed", "primitive"]
+        },
+        "results": { "type": "array", "items": { "$ref": "game:components/results/state/GameSpecificResultsState.json" } }
+      },
+      "required": ["properties"]
+    }
+  ]
+}

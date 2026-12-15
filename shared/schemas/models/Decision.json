@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Decision",
+  "description": "A decision taken, and when (game time).",
+  "type": "object",
+  "properties": {
+    "value": { "$ref": "game:models/DecisionValue.json" },
+    "at": { "type": "number", "description": "Game time (ms since the game started)." }
+  },
+  "required": ["value", "at"],
+  "additionalProperties": false
+}

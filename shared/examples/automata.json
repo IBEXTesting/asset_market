@@ -1,0 +1,69 @@
+{
+  "rounds": 6,
+  "players": {
+    "definitions": [
+      {
+        "role": "trader",
+        "playerNumber": 1,
+        "automaton": {
+          "strategy": "trader_fundamental"
+        }
+      },
+      {
+        "role": "trader",
+        "playerNumber": 2,
+        "automaton": {
+          "strategy": "trader_momentum"
+        }
+      },
+      {
+        "role": "trader",
+        "playerNumber": 3,
+        "automaton": {
+          "strategy": "trader_noise"
+        }
+      },
+      {
+        "role": "trader",
+        "playerNumber": 4,
+        "automaton": {
+          "strategy": "trader_speculator"
+        }
+      }
+    ]
+  },
+  "properties": {
+    "primitive": {
+      "initialCash": 600,
+      "initialShares": 3,
+      "dividends": [
+        0,
+        8,
+        28,
+        60
+      ],
+      "maxPrice": 1000,
+      "dividendDraws": [
+        60,
+        8,
+        28,
+        8,
+        8,
+        0
+      ],
+      "seed": 20
+    }
+  },
+  "phaseConfigurations": {
+    "trading": {
+      "standard:phase_timeout": {
+        "seconds": 10
+      }
+    },
+    "results": {
+      "standard:phase_timeout": {
+        "seconds": 5
+      }
+    }
+  }
+}

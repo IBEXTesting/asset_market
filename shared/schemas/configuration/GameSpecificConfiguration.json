@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GameSpecificConfiguration",
+  "description": "A session's configuration: the rounds, the seats, the game's numbers, and each timed phase's timer.",
+  "x-meta": {
+    "extends": "standard:games/common/configuration/GameGenericConfiguration"
+  },
+  "allOf": [
+    {
+      "$ref": "standard:games/common/configuration/GameGenericConfiguration.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "properties": {
+          "type": "object",
+          "properties": {
+            "primitive": {
+              "$ref": "game:configuration/GameSpecificPrimitiveProperties.json"
+            }
+          },
+          "required": [
+            "primitive"
+          ]
+        },
+        "phaseConfigurations": {
+          "type": "object",
+          "properties": {
+            "trading": {
+              "type": "object",
+              "properties": {
+                "standard:phase_timeout": {
+                  "$ref": "standard:components/phase_timeout/configurations/PhaseTimeoutConfiguration.json"
+                }
+              },
+              "required": [
+                "standard:phase_timeout"
+              ],
+              "additionalProperties": false
+            },
+            "results": {
+              "type": "object",
+              "properties": {
+                "standard:phase_timeout": {
+                  "$ref": "standard:components/phase_timeout/configurations/PhaseTimeoutConfiguration.json"
+                }
+              },
+              "required": [
+                "standard:phase_timeout"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "trading",
+            "results"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "properties",
+        "phaseConfigurations"
+      ]
+    }
+  ]
+}

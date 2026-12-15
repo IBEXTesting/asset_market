@@ -1,0 +1,34 @@
+{
+  "name": "asset_market",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Asset market: an ibex game",
+  "scripts": {
+    "generate": "ibex generate",
+    "build": "ibex generate && tsc --noEmit -p backend && vue-tsc --noEmit -p frontend",
+    "test": "jest",
+    "test:e2e": "jest -c jest.e2e.config.js",
+    "certify": "npm run build && npm test"
+  },
+  "peerDependencies": {
+    "@ibex-tudelft/ibex-schema": "^0.16.0",
+    "@ibex-tudelft/ibex-core": "^0.16.0",
+    "@ibex-tudelft/ibex-std": "^0.16.0",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@ibex-tudelft/ibex-schema": { "optional": true },
+    "@ibex-tudelft/ibex-core": { "optional": true },
+    "@ibex-tudelft/ibex-std": { "optional": true },
+    "vue": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0",
+    "vue-tsc": "^2.1.0"
+  }
+}

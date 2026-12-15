@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GameSpecificPrimitiveProperties",
+  "description": "The fixed numbers of a Asset market session.",
+  "x-meta": {
+    "extends": "standard:games/common/configuration/GamePrimitiveProperties"
+  },
+  "allOf": [
+    {
+      "$ref": "standard:games/common/configuration/GamePrimitiveProperties.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "initialCash": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Each trader's cash at the start."
+        },
+        "initialShares": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Each trader's shares at the start."
+        },
+        "dividends": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "description": "The possible dividends per share, each equally likely (told to the traders). One value gives the spec's fixed dividend."
+        },
+        "dividendDraws": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "description": "The dividend of each period, drawn before the session from the possible dividends (scripts/draw.mjs); each is shown only after its period's trading."
+        },
+        "maxPrice": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The highest price per share in a bid or an ask."
+        },
+        "seed": {
+          "type": "integer",
+          "description": "The seed the dividends were drawn from."
+        },
+        "showFundamentalValue": {
+          "type": "boolean",
+          "description": "Whether the traders are shown the fundamental value, (T − t + 1) × the expected dividend (the spec's treatment toggle). Default: shown."
+        },
+        "endowments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cash": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "shares": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "cash",
+              "shares"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Unequal endowments: each trader's starting cash and shares, by player number (player 1 first). Default: every trader starts with initialCash and initialShares."
+        }
+      },
+      "required": [
+        "initialCash",
+        "initialShares",
+        "dividends",
+        "dividendDraws",
+        "maxPrice",
+        "seed"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

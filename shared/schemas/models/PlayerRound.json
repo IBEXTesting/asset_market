@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PlayerRound",
+  "description": "One player's round: their payoff, their balance after it, and the game's own figures (decision, role, …).",
+  "type": "object",
+  "properties": {
+    "payoff": { "type": "number" },
+    "balance": { "type": "number" }
+  },
+  "required": ["payoff", "balance"],
+  "additionalProperties": true
+}

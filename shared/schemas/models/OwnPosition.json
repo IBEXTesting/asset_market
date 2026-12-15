@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OwnPosition",
+  "description": "What a player starts the round with. Private: each player's snapshot carries only their own.",
+  "type": "object",
+  "properties": {
+    "role": { "type": "string", "description": "The player's role, the same in every round." },
+    "balance": { "type": "number", "description": "Earned in the earlier rounds; 0 in the first." },
+    "private": { "type": "object", "description": "This round's private information for the player (drawn in advance), when the game has any." }
+  },
+  "required": ["role", "balance"],
+  "additionalProperties": false
+}
